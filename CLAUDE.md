@@ -8,12 +8,14 @@ A web app built with Claude Code. Stack: Next.js (App Router) + TypeScript + Tai
 - PLAN.md = the starting prompt: the standing build rules plus this project's spec. Only the "Your app" section changes per project. Claude writes the phase plan inside it during architecture and mirrors the phases into PROGRESS.md.
 - PROGRESS.md = the live checklist. Read it at the start of every session, update it after every task.
 - README.md = the short note that says where to begin.
-- .claude/skills/app-factory = the standing build process. Follow it for the whole project.
+- .claude/skills/app-factory = the build process for NEW apps. Follow it when starting from PLAN.md.
+- .claude/skills/project-rescue = the process for EXISTING apps. Follow it when starting from RESCUE.md.
+- RESCUE.md = the prompt for an existing project (used instead of PLAN.md).
 - .claude/skills/phase-gate = the check to run at the end of every phase.
 - .claude/agents/po-reviewer, gate-runner = helpers to invoke at the gates.
 
 ## Hard rules (do not violate)
-- shadcn/ui is the base component library. No other UI library without writing the reason in PROGRESS.md first.
+- shadcn/ui is the base component library for NEW apps. On an existing project, the existing stack wins; never migrate it unless RESCUE.md asks.
 - Every app with a login ships seeded test credentials. Default: admin@example.com / ChangeMe123!, overridable in .env.
 - No real personal data in defaults: no real names, phone numbers, or email addresses. Use variables or sample data.
 - No hardcoded keys or secrets, ever. Keys come from .env only. Always create .env.example.

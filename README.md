@@ -68,6 +68,27 @@ If Claude gives you a numbered test list, click through it and reply with the nu
 
 ---
 
+## Old or messy project? (rescue mode)
+
+This kit also works on an existing project. Different prompt, different rules: nothing gets rebuilt, Claude maps and fixes instead.
+
+1. Make a safety copy of the project folder first.
+2. Copy these from the kit into the project's root folder: the `.claude` folder, `CLAUDE.md`, `PROGRESS.md`, and `RESCUE.md`. Do NOT copy PLAN.md, README.md, or START_HERE.md.
+3. Open RESCUE.md and fill in what hurts, worst first.
+4. In Terminal, go to the project folder and start Claude in safe read-only mode: `claude --permission-mode plan`
+5. Paste this prompt:
+
+```
+Read CLAUDE.md and RESCUE.md first. Follow the project-rescue skill in
+.claude/skills. Start with Phase 0: produce CODEBASE_MAP.md and
+ISSUE_INVENTORY.md, rewrite PROGRESS.md to match, and STOP for my
+approval before changing any code.
+```
+
+6. Read the map and the issue list Claude gives you. Only after you approve does Claude start fixing, one issue at a time, smallest safe step first.
+
+---
+
 ## If you get lost
 
 Ask Claude this, any time:
