@@ -1,23 +1,77 @@
-# My App (Claude Code Starter Kit)
+# Claude Code Starter Kit
 
-New here? Open START_HERE.md for the full plain-English guide. Below is the short version.
+Build a real, tested web app by giving Claude one clear prompt.
 
-## Minimal proper setup, in order
+This kit holds the rules and checklists that keep Claude careful. The files in it, not fancy settings, are what make Claude reliable.
 
-The one thing that matters: don't tune settings, use this kit; the ledger files (CLAUDE.md, PLAN.md, PROGRESS.md, phase gates) are what make Claude reliable, everything else is decoration.
+Want more detail? Open START_HERE.md for the full plain-English guide.
 
-1. Install: `npm install -g @anthropic-ai/claude-code`, then `claude update`.
-2. Model: run `/model opus`, leave effort at the default `high`.
-3. Permissions: use acceptEdits mode (bypass only inside a throwaway container).
-4. Install at least one design skill: `npx impeccable skills install` (START_HERE.md lists the optional extras).
-5. Write your app in plain words in PLAN.md (replace the marked example block).
-6. Start `claude` in this folder and paste: "Read README.md, CLAUDE.md, PLAN.md, and PROGRESS.md, then begin Phase 0."
-7. Answer the two pauses (theme, blocks), and only accept phases that pass their gate.
+---
 
-<!-- Instructions for Claude:
+## What is inside
+
+CLAUDE.md holds the rules Claude must always follow.
+
+PLAN.md is where you describe your app in plain words.
+
+PROGRESS.md is the checklist Claude ticks off as it works.
+
+The .claude folder holds the helpers (skills and agents). You never need to open it.
+
+---
+
+## One-time setup (do this once on your computer)
+
+1. Open the Terminal app.
+2. Install Claude Code: `npm install -g @anthropic-ai/claude-code`
+3. Update it: `claude update`
+4. Install the design helper: `npx impeccable skills install`
+5. Permissions: when Claude asks to edit files, choose "allow edits" (acceptEdits). Never turn on the skip-all-permissions option on your main computer.
+
+---
+
+## Build an app (repeat for every new project)
+
+1. Get the kit: click the green "Code" button above, choose "Download ZIP", and unzip it. Developers can `git clone` instead.
+2. Rename the folder to your app's name.
+3. Open PLAN.md and fill in the "Your app" section in plain words.
+4. In Terminal, type `cd ` (with a space), drag the folder onto the window, and press Enter.
+5. Type `claude` and press Enter.
+6. First time only: type `/model opus` and press Enter.
+7. Copy the prompt below, paste it into Claude, and press Enter.
+
+---
+
+## The prompt to paste
+
+```
 Read CLAUDE.md, PLAN.md, and PROGRESS.md first. Follow the app-factory skill
 in .claude/skills. Start at the current phase in PROGRESS.md. Work one phase
 at a time. After each phase: run the phase-gate skill, invoke the po-reviewer
 agent, update PROGRESS.md and the Current phase line in CLAUDE.md. Do not jump
 ahead. Pause at Checkpoint A and Checkpoint B in PLAN.md. Begin Phase 0 now.
--->
+```
+
+---
+
+## While Claude works
+
+Claude will pause twice to ask you something.
+
+Pause 1, the look: visit https://ui.shadcn.com/create, pick a theme, and paste the result back into the chat.
+
+Pause 2, ready-made parts: name the blocks you want from https://ui.shadcn.com/blocks, or say "custom".
+
+After every phase, Claude runs an automatic check called the gate. Only accept a phase when the gate says PASS.
+
+If Claude gives you a numbered test list, click through it and reply with the number of anything that looks wrong.
+
+---
+
+## If you get lost
+
+Ask Claude this, any time:
+
+```
+Where are we in PROGRESS.md, and what is the next step?
+```
